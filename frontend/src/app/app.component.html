@@ -1,0 +1,38 @@
+<main>
+  <section class="card">
+    <h1>{{ title }}</h1>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label>
+        <span>Name</span>
+        <input type="text" formControlName="name" placeholder="E.g. Angular" />
+        <small *ngIf="form.controls.name.invalid && form.controls.name.touched">
+          Name must be at least 2 characters.
+        </small>
+      </label>
+
+      <label>
+        <span>Description</span>
+        <textarea
+          formControlName="description"
+          rows="3"
+          placeholder="Say a few words"
+        ></textarea>
+      </label>
+
+      <button type="submit" [disabled]="loading()">Add Item</button>
+    </form>
+
+    <p class="feedback" *ngIf="loading()">Loading...</p>
+    <p class="feedback error" *ngIf="error() as message">{{ message }}</p>
+
+    <ul>
+      <li *ngFor="let item of items()">
+        <h3>{{ item.name }}</h3>
+        <p *ngIf="item.description; else empty">{{ item.description }}</p>
+        <ng-template #empty><em>No description</em></ng-template>
+      </li>
+    </ul>
+  </section>
+</main>
+
